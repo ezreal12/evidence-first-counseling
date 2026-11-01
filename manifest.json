@@ -1,0 +1,65 @@
+{
+  "name": "evidence-first-counseling",
+  "version": "2.0.0",
+  "updated": "2026-11-02",
+  "entry": "SKILL.md",
+  "description": "Career counseling skill set that records a shared PC-global memory, audits evidence, and delivers an insight document plus a briefing. Depends on obra/superpowers.",
+  "requires": {
+    "methodology": "obra/superpowers",
+    "skills": [
+      "using-superpowers",
+      "brainstorming",
+      "writing-plans",
+      "subagent-driven-development",
+      "verification-before-completion",
+      "writing-skills"
+    ],
+    "failurePolicy": "stop-and-tell-user"
+  },
+  "skills": [
+    {
+      "name": "career-evidence-audit",
+      "path": "skills/career-evidence-audit/SKILL.md",
+      "purpose": "Freeze criteria, grade evidence 1/2/3, compute a verdict, write counter-evidence."
+    },
+    {
+      "name": "insight-report-text-graphs",
+      "path": "skills/insight-report-text-graphs/SKILL.md",
+      "purpose": "Write insight reports whose percentages are plain-text graphs with sources."
+    },
+    {
+      "name": "counseling-memory",
+      "path": "skills/counseling-memory/SKILL.md",
+      "purpose": "Write a PC-global memory entry and transcript in session-analysis or user-discussion mode."
+    },
+    {
+      "name": "insight-briefing",
+      "path": "skills/insight-briefing/SKILL.md",
+      "purpose": "Project a saved insight document into a 3-5 minute briefing."
+    }
+  ],
+  "install": {
+    "script": "install.ps1",
+    "defaultTarget": "~/.config/opencode/skills/evidence-first-counseling",
+    "projectTarget": "<project>/.opencode/skills/evidence-first-counseling"
+  },
+  "openCode": {
+    "minVersion": "1.18",
+    "scanPattern": "**/SKILL.md",
+    "restartRequired": true
+  },
+  "memory": {
+    "root": "~/.evidence-first-counseling",
+    "envOverride": "EFC_HOME",
+    "layout": ["MEMORY.md", "index.jsonl", "journals/", "transcripts/", "outputs/", ".lock"]
+  },
+  "outputs": {
+    "insightDocument": "required",
+    "briefing": "required",
+    "memoryIsDeliverable": false
+  },
+  "versioning": {
+    "scheme": "semver",
+    "rule": "adding or removing a skill is a minor bump; changing an existing skill's rules is a major bump"
+  }
+}
